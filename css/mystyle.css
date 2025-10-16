@@ -1,0 +1,79 @@
+html {
+  font-family: "微軟正黑體", "Arial", "Microsoft JhengHei";
+  display: flex;
+  justify-content: left;  /*center*/  
+}
+
+body {
+  background: url("./images/healthcare-001.png");
+  background-repeat: no-repeat;  /*repeat*/
+  /*將圖片填滿整個容器，若圖片小於容器且像素過低時，容易造成失真。*/
+  background-size: cover;  /*contain*/
+  /*將圖片縮小成可以完整放入容器的大小，可用於圖片大過容器時的情況。*/
+  /*background-size: contain;*/
+  margin-left: 35px; /*調整此值以控制向右移動的距離*/
+}
+
+h2 {
+  /*字體顏色*/
+  color: #ffffff;
+  /*背景顏色*/  
+  background-color: #83b5aa;
+  /*邊線位置、寬度、顏色*/  
+  border-left: 12px solid #5c726e;
+  /*上方、右方、下方、左方的內距*/  
+  padding : 1px 1px 1px 20px;
+}
+
+input {
+  /*設定上下邊距為 8px*/
+  margin-top: 8px;
+  /*margin-bottom: 5px;*/
+  /*設定游標的顏色*/
+  caret-color: auto;  /*預設 */
+  caret-color: transparent;  /*透明 */
+  caret-color: #FF1744;  /*指定色 */
+  /*外框效果 */
+  /*outline: none;*/
+  /*outline: thick double #32a1ce;*/
+  /*outline: 8px ridge rgba(170, 50, 220, .6);*/
+  /*border-radius: 2rem;*/ 
+  padding: 5px 15px;
+  background: #FFFFCC;
+  border: 0.5;
+  cursor: pointer;
+  -webkit-border-radius: 5px;
+  border-radius: 0px;
+  style: padding: 5px;
+}
+    
+#bmr {
+  font-family: Arial, Helvetica, sans-serif;
+  border-collapse: collapse;
+  width: 100%;
+}
+
+#bmr td, #bmr th {
+  text-align: center;
+  border: 1px solid #DDD;
+  padding: 8px;
+}
+
+/*Table：設定奇數(odd)或偶數(even)列背景色*/
+#bmr tr:nth-child(even) {
+  background-color: #F2F2F2;
+}
+
+/*Table：滑鼠移出移入效果*/
+#bmr tr:hover {
+  background-color: #DFE7F2;
+  color: #0000FF;  
+}
+
+#bmr th {
+  padding-top: 12px;
+  padding-bottom: 12px;
+  background-color: #04AA6D;
+  color: white;
+}
+

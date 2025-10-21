@@ -43,7 +43,7 @@ window.onload = function() {
 </head>
   
 <body>
-<h2>HTML 表單：輸入基本資料與身高、體重</h2>
+<h2>HTML 表單：輸入病人步態基本資料</h2>
 <?php
   //顯示主功能選單
   include("menu_bar.html");

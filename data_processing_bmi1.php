@@ -66,6 +66,20 @@ include("menu_bar.html");
 <br>
 <br>
 
+<?php
+
+  if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    if($_POST["deleting_btn"]!=null){
+    $deleting_btn_id = $_POST["deleting_btn"];
+    echo $deleting_btn_id;}
+  
+    }
+
+  
+?>
+
+
+
 <div id="result_2">
   <?php
       // 檢查是否有 POST 請求提交
@@ -89,6 +103,7 @@ include("menu_bar.html");
       echo "<tr bgcolor='#00008B'>";
       echo "<th><font color='yellow'>name</font></th>";
       echo "<th><font color='yellow'>gait</font></th>";
+      echo "<th><font color='yellow'>data process</font></th>";
       echo "</tr>";
       $loop = 1;
 
@@ -102,6 +117,15 @@ include("menu_bar.html");
             }
           echo "<td>".$row['name']."</td>";
           echo "<td>".$gaitSatus."</td>";
+          echo "<td>";
+          echo "<form id='data_deleting' action='data_processing_bmi1_delete.php' method='post'>";
+          echo "<button type=submit name=deleting_btn value=".$row['id']." id=".$row['id']."_d class=deleting_btn>delete</button>";
+          echo "</form>";
+          echo "<form id='data_modifying' action='data_processing_bmi1_modify.php' method='post'>";
+          echo "<button type=submit name=modifying_btn value=".$row['id']." id=".$row['id']."_m class=modifying_btn onclick=modifying_btn(".$row['id'].") >modify</button>";
+          echo "</form>";
+          echo "</td>";
+
           echo "</tr>";
           $loop++;
 
@@ -110,10 +134,17 @@ include("menu_bar.html");
         echo "<p>no data</p>";
       }
       echo "</table>";
+      
           // 關閉資料庫連接
       $conn->close();
       ?>
 </div>
+<script>
+  function deleting_btn(id){
+
+
+  }
+</script>
 
 <br>
 

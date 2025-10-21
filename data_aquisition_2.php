@@ -51,7 +51,7 @@ input[type=button], input[type=submit], input[type=reset] {
 
 
 <body>
-<h2>統計員工 BMR 數據</h2>
+<h2>上傳病人步態影片</h2>
 <?php
   
 //顯示主功能選單
@@ -163,14 +163,7 @@ include("menu_bar.html");
 
   </script>
 
-    <script>
-
    
-
-  </script>
-  <form action="video_process_2.php">
-    <button type="submit"> 提交</button>
-  </form>
 
 </body>
 </html>

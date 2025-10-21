@@ -8,7 +8,7 @@
 </head>
 
 <body>
-<h2>查詢員工資料 (使用 AJAX 技術)</h2>
+<h2>查詢病人資料 (使用 AJAX 技術)</h2>
 <?php
   //顯示主功能選單
   include("menu_bar.html");

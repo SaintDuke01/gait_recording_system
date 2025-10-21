@@ -37,7 +37,7 @@ input[type=button], input[type=submit], input[type=reset] {
 
 
 <body>
-<h2>統計員工 BMR 數據</h2>
+<h2>病人步態數據輸入</h2>
 <?php
   
 //顯示主功能選單
@@ -81,8 +81,8 @@ include("menu_bar.html");
     <br>
     <input type="checkbox" name="gait[]" value = "crouch gait">crouch gait
     <input type="checkbox" name="gait[]" value="buckling">buckling
-    <input type="checkbox" name="gait[]" value="buckling">freezing
-    <input type="checkbox" name="gait[]" value="buckling">difficult to brake
+    <input type="checkbox" name="gait[]" value="freezing">freezing
+    <input type="checkbox" name="gait[]" value="difficult to brake">difficult to brake
     
     <br>
     <input type="submit" name="action" value="evaluate_ankle">

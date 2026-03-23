@@ -26,6 +26,10 @@
    - 暫存目前沒寫完的 Code: git stash
    - 恢復暫存的 Code: git stash pop
 
+2. 將遠端的檔案拉下來
+   git clone 網址
+   或是 用 git init 產生新的 .git 檔案
+
 1. 查看本地端分支
    git branch -> 查看地端分支
 
@@ -34,6 +38,10 @@
    git checkout 新分支名稱 -> 切換過去到新分支
    git checkout -b 新分支名稱 -> 開分支並且切換過去
    所以 git checkout -b = git branch + git checkout
+
+3. 本地端提交
+   git add . -> 增加到追蹤區(staged)
+   git commit -m "改了甚麼東西" -> 提交到本地端
 
 3. 遠端開新分支並推送到遠端
    第一次 建立遠端的分支連結(地端與遠端名稱的連結)

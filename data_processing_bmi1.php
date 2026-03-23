@@ -124,13 +124,16 @@ include("menu_bar.html");
           echo "<form id='data_modifying' action='data_processing_bmi1_modify.php' method='post'>";
           echo "<button type=submit name=modifying_btn value=".$row['id']." id=".$row['id']."_m class=modifying_btn onclick=modifying_btn(".$row['id'].") >modify</button>";
           echo "</form>";
+          //echo len($row['gait']);
           echo "</td>";
 
           echo "</tr>";
           $loop++;
 
+          }
+
           
-      }}else{
+      }else{
         echo "<p>no data</p>";
       }
       echo "</table>";

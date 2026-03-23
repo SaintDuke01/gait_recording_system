@@ -1,0 +1,52 @@
+==== Git 每日開發與分支管理手冊 ====
+
+1. 每日開工 (同步遠端主線)
+   git checkout main
+   git pull origin main
+
+2. 開發新功能 (建立並切換分支)
+   git checkout -b <分支名稱>
+   # 建議命名：feat/gait-analysis 或 fix/cuda-error
+
+3. 儲存進度 (本地提交)
+   git add .
+   git commit -m "描述你做了什麼"
+
+4. 上傳分支 (第一次推送到雲端)
+   git push -u origin <分支名稱>
+
+5. 合併回主線 (完成開發後)
+   git checkout main
+   git pull origin main          # 再次確認主線是最新的
+   git merge <分支名稱>           # 合併你的功能
+   git push origin main          # 推送回遠端
+
+6. 救急指令
+   - 強制恢復成跟遠端一模一樣: git reset --hard origin/main
+   - 暫存目前沒寫完的 Code: git stash
+   - 恢復暫存的 Code: git stash pop
+
+1. 查看本地端分支
+   git branch -> 查看地端分支
+
+2. 本地端開新分支
+   git branch 新分支名稱 -> 新開一個分支
+   git checkout 新分支名稱 -> 切換過去到新分支
+   git checkout -b 新分支名稱 -> 開分支並且切換過去
+   所以 git checkout -b = git branch + git checkout
+
+3. 遠端開新分支並推送到遠端
+   第一次 建立遠端的分支連結(地端與遠端名稱的連結)
+   不需要再繼續git remote add 直接push 就好 不會覆蓋原有的main
+   git remote add 名稱 網址
+   是在add新的伺服器 並不是新的分支
+   git push -u 遠端分支(如: origin) 地端分支 
+   第 n 次
+   git push 地端分支
+
+4. 查看遠端分支
+   git branch -r -> 查看遠端分支
+   git branch -a -> 查看所有分支
+
+5. 合併
+   git pull = git fetch + git merge

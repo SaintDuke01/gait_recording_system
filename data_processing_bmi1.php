@@ -68,10 +68,12 @@ include("menu_bar.html");
 
 <?php
 
+  $current_num_page = 1;
   if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    if($_POST["deleting_btn"]!=null){
-    $deleting_btn_id = $_POST["deleting_btn"];
-    echo $deleting_btn_id;}
+    if($_POST["page"]!=null){
+    $current_num_page = $_POST["page"];
+    //echo $modifying_btn_id;
+    }
   
     }
 
@@ -97,8 +99,22 @@ include("menu_bar.html");
       //使用一般查詢資料庫，非ajax技術
 
       // 準備 SQL 查詢語句
-      $sql_1 = "SELECT * FROM `gait_1`";
+
+      $sql_2 = "SELECT COUNT(*) AS total_row FROM `gait_1` ;";
+      $numData = $conn->query($sql_2);
+      $num = $numData->fetch_assoc();
+      $num_data_per_page = 5;
+      $total_data_rows = $num['total_row'];
+      if ($total_data_rows%$num_data_per_page==0){
+        $num_page = $total_data_rows/$num_data_per_page;
+      }else{
+        $num_page = ($total_data_rows/$num_data_per_page)+1;
+      }
+      $oringinal_queried_data = ($current_num_page-1) * $num_data_per_page;
+      
+      $sql_1 = "SELECT * FROM `gait_1` LIMIT $num_data_per_page  OFFSET $oringinal_queried_data";
       $result = $conn->query($sql_1);
+
       echo "<table  border='1' width = '80%'>";
       echo "<tr bgcolor='#00008B'>";
       echo "<th><font color='yellow'>name</font></th>";
@@ -126,7 +142,6 @@ include("menu_bar.html");
           echo "</form>";
           //echo len($row['gait']);
           echo "</td>";
-
           echo "</tr>";
           $loop++;
 
@@ -140,8 +155,22 @@ include("menu_bar.html");
       
           // 關閉資料庫連接
       $conn->close();
+      
+      
+
       ?>
+
 </div>
+<div>
+  <form action="" method="post">
+    <?php
+      for($i = 1; $i<=$num_page; $i++){
+        echo '<button type="submit" name="page" value='.$i.'>' . $i . '</button>';
+      }
+    ?>
+  </form>
+</div>
+
 <script>
   function deleting_btn(id){
 

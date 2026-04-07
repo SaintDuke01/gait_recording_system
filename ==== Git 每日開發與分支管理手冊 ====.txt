@@ -48,7 +48,11 @@
    不需要再繼續git remote add 直接push 就好 不會覆蓋原有的main
    git remote add 名稱 網址
    是在add新的伺服器 並不是新的分支
-   git push -u 遠端分支(如: origin) 地端分支 
+   git push -u 遠端地址(如: origin) 地端分支 
+   若要命名新的遠端分支, 或是指定要推到哪個分支
+   git push origin 地端名稱:遠端新分支名稱
+   ex: git push origin test_basis:gait_recording_system_v1.0
+   或是 git push origin HEAD:遠端分支名稱
    第 n 次
    git push 地端分支
 

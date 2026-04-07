@@ -171,11 +171,23 @@ include("menu_bar.html");
   </form>
 </div>
 
+<button id="test_btn">取得資料</button>
+<div id = "test_response"></div>
+
+
 <script>
-  function deleting_btn(id){
-
-
+  var a = document.getElementById("test_response");
+  var b = document.getElementById("test_btn");
+  function getData(){
+    console.log("test");  
+    alert("tset");
+    fetch("http://localhost:3000/api/data").then(res=>{alert(res)});
   }
+
+  b.onclick = getData;
+
+
+
 </script>
 
 <br>
